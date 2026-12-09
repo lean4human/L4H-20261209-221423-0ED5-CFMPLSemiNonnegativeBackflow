@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be a finite-dimensional complex Hilbert space and let $\\Psi\\colon\\mathcal{B}(H)\\to\\mathcal{B}(H)$ be a complex-linear, Hermiticity-preserving, trace-preserving map",
+      "id": "finite-system-hptp",
+      "lean_fragment": "def CaoBackflow.IsHPTP {d : ℕ}\n    (Ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ X, Ψ Xᴴ = (Ψ X)ᴴ) ∧ ∀ X, Matrix.trace (Ψ X) = Matrix.trace X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix is positive semidefinite and has trace one.",
+      "id": "density",
+      "lean_fragment": "def CaoBackflow.IsDensity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Semi-nonnegativity requires a density matrix $\\tau$ for which $\\Psi(\\tau)$ is a density matrix.",
+      "id": "semi-nonnegative",
+      "lean_fragment": "def CaoBackflow.IsSemiNonnegative {d : ℕ}\n    (Ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ ρ, CaoBackflow.IsDensity ρ ∧ CaoBackflow.IsDensity (Ψ ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Semi-positivity requires such a pair $\\tau,\\Psi(\\tau)$ with both matrices positive definite.",
+      "id": "exclusion-of-semi-positivity",
+      "lean_fragment": "def CaoBackflow.IsSemiPositive {d : ℕ}\n    (Ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ ρ, CaoBackflow.IsDensity ρ ∧ ρ.PosDef ∧ CaoBackflow.IsDensity (Ψ ρ) ∧ (Ψ ρ).PosDef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In finite dimension, a channel is represented by a finite Kraus family $K$ via $X\\mapsto\\sum_i K_i X K_i^\\dagger$ with $\\sum_i K_i^\\dagger K_i=I_H$.",
+      "id": "finite-kraus-channels",
+      "lean_fragment": "def CaoBackflow.IsKrausChannel {d : ℕ} {ι : Type} [Fintype ι]\n    (K : ι → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∑ i, (K i)ᴴ * K i = 1\n\nnoncomputable def CaoBackflow.krausApply {d : ℕ} {ι : Type} [Fintype ι]\n    (K : ι → Matrix (Fin d) (Fin d) ℂ) (X : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ i, K i * X * (K i)ᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The channel identity $\\Psi\\circ\\Phi=\\Xi$ holds on all matrices.",
+      "id": "compatible-cptp-context",
+      "lean_fragment": "    ∀ (ι κ : Type) [Fintype ι] [Fintype κ]\n      (K : ι → Matrix (Fin d) (Fin d) ℂ) (L : κ → Matrix (Fin d) (Fin d) ℂ),\n      CaoBackflow.IsKrausChannel K → CaoBackflow.IsKrausChannel L →\n      (∀ X, Ψ (CaoBackflow.krausApply K X) = CaoBackflow.krausApply L X) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $D(A,B)=\\tfrac12\\|A-B\\|_1$ is the trace distance?",
+      "id": "trace-distance",
+      "lean_fragment": "noncomputable def CaoBackflow.traceDistance {d : ℕ} (ρ σ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt ((ρ - σ)ᴴ * (ρ - σ))).trace / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of completely positive, trace-preserving channels $\\Phi,\\Xi\\colon\\mathcal{B}(H)\\to\\mathcal{B}(H)$ with $\\Psi\\circ\\Phi=\\Xi$, and for every pair of density matrices $\\rho,\\sigma$ on $H$, must\n$$\nD\\bigl(\\Xi(\\rho),\\Xi(\\sigma)\\bigr)\\le D\\bigl(\\Phi(\\rho),\\Phi(\\sigma)\\bigr)\n$$\nhold, where $D(A,B)=\\tfrac12\\|A-B\\|_1$ is the trace distance?",
+      "id": "no-backflow",
+      "lean_fragment": "/-- The no-information-backflow clause of the Outlook conjecture. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (Ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ),\n    CaoBackflow.IsHPTP Ψ ∧ CaoBackflow.IsSemiNonnegative Ψ ∧ ¬ CaoBackflow.IsSemiPositive Ψ →\n    ∀ (ι κ : Type) [Fintype ι] [Fintype κ]\n      (K : ι → Matrix (Fin d) (Fin d) ℂ) (L : κ → Matrix (Fin d) (Fin d) ℂ),\n      CaoBackflow.IsKrausChannel K → CaoBackflow.IsKrausChannel L →\n      (∀ X, Ψ (CaoBackflow.krausApply K X) = CaoBackflow.krausApply L X) →\n      ∀ ρ σ, CaoBackflow.IsDensity ρ → CaoBackflow.IsDensity σ →\n        CaoBackflow.traceDistance (CaoBackflow.krausApply L ρ) (CaoBackflow.krausApply L σ) ≤\n          CaoBackflow.traceDistance (CaoBackflow.krausApply K ρ) (CaoBackflow.krausApply K σ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b01bd7bb96496d050b8255a058928bd7619aafc",
+  "reading": {
+    "en": {
+      "contribution": "The target states the first Outlook clause in a fixed finite-dimensional system. It compares each compatible pair of CPTP channels on every pair of density matrices and expresses no backflow by a non-strict inequality.",
+      "credit": "Ningping Cao, Maxwell Fitzsimmons, Zachary Mann, Rajesh Pereira, and Raymond Laflamme proposed the conjecture in the Outlook of arXiv:2308.01894v1 (2023). The later TrureTuring result refutes the no-backflow clause in dimension three.",
+      "motivation": "The Outlook asks whether an intermediate map in an SNTP evolution can increase distinguishability when it fails to be semi-positive. Trace distance measures the distinguishability of the two channel outputs at each time.",
+      "statement": "Let $H$ be a finite-dimensional complex Hilbert space and let $\\Psi\\colon\\mathcal{B}(H)\\to\\mathcal{B}(H)$ be a complex-linear, Hermiticity-preserving, trace-preserving map that is semi-nonnegative (SN) and fails to be semi-positive (SP). For every pair of completely positive, trace-preserving channels $\\Phi,\\Xi\\colon\\mathcal{B}(H)\\to\\mathcal{B}(H)$ with $\\Psi\\circ\\Phi=\\Xi$, and for every pair of density matrices $\\rho,\\sigma$ on $H$, must\n$$\nD\\bigl(\\Xi(\\rho),\\Xi(\\sigma)\\bigr)\\le D\\bigl(\\Phi(\\rho),\\Phi(\\sigma)\\bigr)\n$$\nhold, where $D(A,B)=\\tfrac12\\|A-B\\|_1$ is the trace distance?",
+      "title": "No-backflow conjecture for semi-nonnegative quantum maps without semi-positivity"
+    },
+    "zh": {
+      "contribution": "本题形式化论文展望第一分句所问的同一有限维系统情形。目标遍历所有相容的完全正保迹信道对及所有初始密度矩阵对，用非严格不等式表达无回流。",
+      "credit": "Ningping Cao、Maxwell Fitzsimmons、Zachary Mann、Rajesh Pereira 和 Raymond Laflamme 在 2023 年的 arXiv:2308.01894v1 展望中提出猜想。后来 TrureTuring 的固定声明用三维例子否证无回流分句。",
+      "motivation": "论文展望考察保迹映射有半非负性而无半正性时，中间演化是否仍可能增加量子态的可区分性。题面用两个时刻信道输出态的迹距离度量这一变化。",
+      "statement": "设 $H$ 是有限维复希尔伯特空间，$\\Psi\\colon\\mathcal{B}(H)\\to\\mathcal{B}(H)$ 是保持厄米性和迹的复线性映射，并且具有半非负性（SN）而无半正性（SP）。对任意一对满足 $\\Psi\\circ\\Phi=\\Xi$ 的完全正保迹信道 $\\Phi,\\Xi\\colon\\mathcal{B}(H)\\to\\mathcal{B}(H)$，以及 $H$ 上任意两个密度矩阵 $\\rho,\\sigma$，是否总有\n$$\nD\\bigl(\\Xi(\\rho),\\Xi(\\sigma)\\bigr)\\le D\\bigl(\\Phi(\\rho),\\Phi(\\sigma)\\bigr)\n$$\n其中 $D(A,B)=\\tfrac12\\|A-B\\|_1$ 为迹距离？",
+      "title": "非半正的半非负保迹量子映射无信息回流猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221423-0ED5-CFMPLSemiNonnegativeBackflow",
+  "review_scope": {
+    "boundary_cases": "Dimension zero has no trace-one matrix. In dimension one, complex linearity and trace preservation give the identity on scalar matrices, which is semi-positive. Singular density matrices are admissible for SN and the comparison, and equality of trace distances is allowed.",
+    "correspondence": {
+      "conclusion": "For every pair of input states, the distance after the total channel Xi is at most the distance after the initial channel Phi. The inequality allows equality.",
+      "correspondence": "The paper describes no information backflow qualitatively. The preregistered reading in TrureTuring issue 18048 takes it as absence of an increase in trace distance in each physical context, consistent with the paper’s discussion of distinguishability and references [11] and [20].",
+      "definitions": "Definition 1 on p. 3 gives SP by an invertible density input and image. Definition 2 on p. 4 gives SN by one density input with a density image. Positive definiteness expresses invertibility for density matrices.",
+      "hypotheses": "The target takes an SN, non-SP, complex-linear HPTP endomorphism and two CPTP channels satisfying the Eq. (2) composition relation on all operators. Each state has positive semidefiniteness and unit trace.",
+      "reviewer": "site-review-Rgau2XNdyJWl6clECO3KKS65VmsFt_L3fUEofyoYO0k",
+      "scope": "This is the same-system, trace-distance formulation of the first Outlook clause. The nonuniqueness of the corresponding process appears in the second clause and again after Example S7 on p. 9.",
+      "source_statement": "The Outlook on p. 7 proposes that non-SP SNTP maps still signal no information backflow. Paragraph context starts on p. 6 and follows evolution of the same physical system."
+    },
+    "dependencies": "The frozen Target imports Mathlib and defines the map, density, Kraus and trace-distance predicates locally. The cited TrureTuring declaration enters through the separately submitted disproof.",
+    "domains": "Choose an orthonormal basis of a finite-dimensional complex Hilbert space of dimension d to obtain square complex matrices indexed by Fin d. Two independent finite index types parametrize the Kraus descriptions.",
+    "nonvacuity": "In positive dimension, Theorem 2 constructs a CPTP context from an SN witness using trace-and-prepare channels. The fixed upstream declaration supplies a dimension-three context with distances 1/4 before and 1/2 after.",
+    "preparer": "site-publication-7b01bd7bb96496d050b8255a058928bd7619aafc",
+    "reviewer": "site-review-Rgau2XNdyJWl6clECO3KKS65VmsFt_L3fUEofyoYO0k",
+    "source_sha256": "b8d48e59b62d4e6917e9b3e7a0b7898a6325ddf19967fec69cc7eec10cfcc2a9",
+    "target_digest": "04303dcddc821abac2a2cb0648f746693945420ffb805fda1baae20c751aaa86"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ningping Cao",
+      "Maxwell Fitzsimmons",
+      "Zachary Mann",
+      "Rajesh Pereira",
+      "Raymond Laflamme"
+    ],
+    "locator": "Outlook, printed and PDF p. 7, left column, paragraph beginning on p. 6 “The single qubit non-SP SNTP maps …”, first clause of “We conjecture that non-SP SNTP maps still signal no information backflow …”.",
+    "path": "README.md",
+    "prior_credit": "Cao, Fitzsimmons, Mann, Pereira, and Laflamme pose the higher-dimensional conjecture in the Outlook and discuss the qubit case in Example 2 and supplemental Example S7. TrureTuring's fixed declaration refutes the no-backflow clause with a three-dimensional channel context in which the trace distance increases from 1/4 to 1/2.",
+    "revision": "7b01bd7bb96496d050b8255a058928bd7619aafc",
+    "sha256": "b8d48e59b62d4e6917e9b3e7a0b7898a6325ddf19967fec69cc7eec10cfcc2a9"
+  },
+  "source_digest": "b8d48e59b62d4e6917e9b3e7a0b7898a6325ddf19967fec69cc7eec10cfcc2a9",
+  "sources": {
+    "README.md": {
+      "sha256": "b8d48e59b62d4e6917e9b3e7a0b7898a6325ddf19967fec69cc7eec10cfcc2a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef CaoBackflow.IsDensity {d : ℕ} (ρ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ρ.PosSemidef ∧ Matrix.trace ρ = 1\n\ndef CaoBackflow.IsHPTP {d : ℕ}\n    (Ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ X, Ψ Xᴴ = (Ψ X)ᴴ) ∧ ∀ X, Matrix.trace (Ψ X) = Matrix.trace X\n\ndef CaoBackflow.IsSemiPositive {d : ℕ}\n    (Ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ ρ, CaoBackflow.IsDensity ρ ∧ ρ.PosDef ∧ CaoBackflow.IsDensity (Ψ ρ) ∧ (Ψ ρ).PosDef\n\ndef CaoBackflow.IsSemiNonnegative {d : ℕ}\n    (Ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ ρ, CaoBackflow.IsDensity ρ ∧ CaoBackflow.IsDensity (Ψ ρ)\n\ndef CaoBackflow.IsKrausChannel {d : ℕ} {ι : Type} [Fintype ι]\n    (K : ι → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∑ i, (K i)ᴴ * K i = 1\n\nnoncomputable def CaoBackflow.krausApply {d : ℕ} {ι : Type} [Fintype ι]\n    (K : ι → Matrix (Fin d) (Fin d) ℂ) (X : Matrix (Fin d) (Fin d) ℂ) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ i, K i * X * (K i)ᴴ\n\nnoncomputable def CaoBackflow.traceDistance {d : ℕ} (ρ σ : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt ((ρ - σ)ᴴ * (ρ - σ))).trace / 2\n\n/-- The no-information-backflow clause of the Outlook conjecture. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (Ψ : Matrix (Fin d) (Fin d) ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ),\n    CaoBackflow.IsHPTP Ψ ∧ CaoBackflow.IsSemiNonnegative Ψ ∧ ¬ CaoBackflow.IsSemiPositive Ψ →\n    ∀ (ι κ : Type) [Fintype ι] [Fintype κ]\n      (K : ι → Matrix (Fin d) (Fin d) ℂ) (L : κ → Matrix (Fin d) (Fin d) ℂ),\n      CaoBackflow.IsKrausChannel K → CaoBackflow.IsKrausChannel L →\n      (∀ X, Ψ (CaoBackflow.krausApply K X) = CaoBackflow.krausApply L X) →\n      ∀ ρ σ, CaoBackflow.IsDensity ρ → CaoBackflow.IsDensity σ →\n        CaoBackflow.traceDistance (CaoBackflow.krausApply L ρ) (CaoBackflow.krausApply L σ) ≤\n          CaoBackflow.traceDistance (CaoBackflow.krausApply K ρ) (CaoBackflow.krausApply K σ)\n",
+    "state": "preparing",
+    "target_digest": "04303dcddc821abac2a2cb0648f746693945420ffb805fda1baae20c751aaa86"
+  },
+  "target_id": "proposition"
+}
