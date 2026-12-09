@@ -24,6 +24,30 @@
           "value": "这一猜想检验半正性是否是半非负映射在信道情形中发生信息回流的必要条件。信息回流以量子态可区分性的增加来衡量。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero has no trace-one matrix. In dimension one, complex linearity and trace preservation give the identity on scalar matrices, which is semi-positive. Singular density matrices are admissible for SN and the comparison, and equality of trace distances is allowed.",
+        "correspondence": {
+          "conclusion": "For every pair of input states, the distance after the total channel Xi is at most the distance after the initial channel Phi. The inequality allows equality.",
+          "correspondence": "The paper describes no information backflow qualitatively. The preregistered reading in TrureTuring issue 18048 takes it as absence of an increase in trace distance in each physical context, consistent with the paper’s discussion of distinguishability and references [11] and [20].",
+          "definitions": "Definition 1 on p. 3 gives SP by an invertible density input and image. Definition 2 on p. 4 gives SN by one density input with a density image. Positive definiteness expresses invertibility for density matrices.",
+          "hypotheses": "The target takes an SN, non-SP, complex-linear HPTP endomorphism and two CPTP channels satisfying the Eq. (2) composition relation on all operators. Each state has positive semidefiniteness and unit trace.",
+          "reviewer": "site-review-Rgau2XNdyJWl6clECO3KKS65VmsFt_L3fUEofyoYO0k",
+          "scope": "This is the same-system, trace-distance formulation of the first Outlook clause. The nonuniqueness of the corresponding process appears in the second clause and again after Example S7 on p. 9.",
+          "source_statement": "The Outlook on p. 7 proposes that non-SP SNTP maps still signal no information backflow. Paragraph context starts on p. 6 and follows evolution of the same physical system."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines the map, density, Kraus and trace-distance predicates locally. The cited TrureTuring declaration enters through the separately submitted disproof.",
+        "domains": "Choose an orthonormal basis of a finite-dimensional complex Hilbert space of dimension d to obtain square complex matrices indexed by Fin d. Two independent finite index types parametrize the Kraus descriptions.",
+        "evidence": {
+          "audit_sha256": "278ecabbf4660dd5783ccbd6de778923a65bf576402cc383f0c5ecbd8f24b687",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a07b36f61f1973ffb58bf458d183d208b66a9a1abac5cc8d0e4b55711d9ec93"
+        },
+        "nonvacuity": "In positive dimension, Theorem 2 constructs a CPTP context from an SN witness using trace-and-prepare channels. The fixed upstream declaration supplies a dimension-three context with distances 1/4 before and 1/2 after.",
+        "preparer": "site-publication-7b01bd7bb96496d050b8255a058928bd7619aafc",
+        "reviewer": "site-review-Rgau2XNdyJWl6clECO3KKS65VmsFt_L3fUEofyoYO0k",
+        "source_sha256": "b8d48e59b62d4e6917e9b3e7a0b7898a6325ddf19967fec69cc7eec10cfcc2a9",
+        "target_digest": "04303dcddc821abac2a2cb0648f746693945420ffb805fda1baae20c751aaa86"
+      },
       "source": {
         "authors": [
           "Ningping Cao",
@@ -38,7 +62,7 @@
         "revision": "7b01bd7bb96496d050b8255a058928bd7619aafc",
         "sha256": "b8d48e59b62d4e6917e9b3e7a0b7898a6325ddf19967fec69cc7eec10cfcc2a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "04303dcddc821abac2a2cb0648f746693945420ffb805fda1baae20c751aaa86"
     }
   }
