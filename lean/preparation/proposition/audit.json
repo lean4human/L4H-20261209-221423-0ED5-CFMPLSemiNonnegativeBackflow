@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero has no density matrix. The scalar map in dimension one is the identity under trace preservation and is semi-positive.",
+      "clause": "finite-system-hptp",
+      "conclusion": "Each such map remains subject to the SN and non-SP conditions before the conclusion on its channel contexts is required.",
+      "definitions": "An orthonormal basis identifies the operators on H with square complex matrices. Complex linearity and preservation of adjoints express preservation of Hermitian matrices.",
+      "dependencies": "Complex matrices and linear maps come from Mathlib. The adjoint and trace conditions are given directly in CaoBackflow.IsHPTP.",
+      "hypotheses": "The two HPTP conjuncts require adjoint preservation and trace preservation on all matrices in the finite-dimensional system.",
+      "nonvacuity": "The fixed upstream qutrit witness supplies an HPTP map satisfying the remaining hypotheses in dimension three.",
+      "quantifiers": "The target quantifies over every natural dimension d and every complex-linear matrix endomorphism of that size.",
+      "scope_and_credit": "Equation (2) and the Outlook use one evolving system. Theorem 2 states the context construction more generally with a possibly different output space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient density matrices are included. The empty matrix has zero trace and is excluded by trace one.",
+      "clause": "density",
+      "conclusion": "The comparison takes trace distances of the corresponding channel outputs for each pair of initial density matrices.",
+      "definitions": "CaoBackflow.IsDensity combines positive semidefiniteness with complex matrix trace equal to one, as required for density matrices.",
+      "dependencies": "The frozen definition uses Mathlib matrix positive semidefiniteness and trace and is reused by both map predicates and the comparison.",
+      "hypotheses": "Input density and image density are required for the SN witness. SP additionally requires both matrices to be positive definite.",
+      "nonvacuity": "In nonzero dimension there are trace-one positive semidefinite matrices. The fixed qutrit result uses two density inputs.",
+      "quantifiers": "Both initial inputs are universally quantified under the density hypotheses. The witnesses inside the SN and SP predicates are existentially quantified.",
+      "scope_and_credit": "This is the paper’s density-matrix domain in Definitions 1 and 2, Figure 3 and the proof of Theorem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness may be singular, as can its image. In dimension zero a witness would have to have trace one in an empty space.",
+      "clause": "semi-nonnegative",
+      "conclusion": "An SN witness qualifies the map for the channel-context quantifiers when the map also satisfies the hypothesis excluding SP.",
+      "definitions": "The same density predicate is applied to the witness and to its image. Invertibility is unnecessary for a density matrix.",
+      "dependencies": "CaoBackflow.IsSemiNonnegative uses CaoBackflow.IsDensity and ordinary existential quantification on finite complex matrices.",
+      "hypotheses": "The map is assumed HPTP in the enclosing implication, matching the setting of Definition 2 on p. 4.",
+      "nonvacuity": "Theorem 2 builds channels from a density witness and its image. The registered qutrit example provides such a witness.",
+      "quantifiers": "For each fixed map, CaoBackflow.IsSemiNonnegative asks for at least one input density matrix with a density image.",
+      "scope_and_credit": "The existence condition is Definition 2 on p. 4. Theorem 2 supplies the CPTP interpretation used in the Outlook.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The SP test uses the full output space H as in Definition 1. The same definition also introduces SPR using a reduced output space.",
+      "clause": "exclusion-of-semi-positivity",
+      "conclusion": "The no-backflow claim under review applies to every map with SN whose positive-definite input-image witness for SP is absent.",
+      "definitions": "A positive semidefinite density matrix is invertible exactly when it is positive definite. The target requires positive definiteness of both matrices for SP.",
+      "dependencies": "CaoBackflow.IsSemiPositive uses Mathlib positive definiteness alongside the local density predicate for both matrices.",
+      "hypotheses": "The target assumes HPTP and SN and explicitly conjoins the negation of CaoBackflow.IsSemiPositive at line 36.",
+      "nonvacuity": "Example 2 gives an SN map without SP in dimension two. The fixed upstream disproof uses such a map in dimension three.",
+      "quantifiers": "An existential in CaoBackflow.IsSemiPositive tests one input and its image together. The enclosing map condition negates that existential.",
+      "scope_and_credit": "The Outlook uses non-SP. Definition 1 on p. 3 supplies ambient SP and separately defines SPR. The dossier records that the qutrit map has full output span.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Kraus representations may contain zero or redundant terms. In positive dimension the identity normalization excludes an empty family.",
+      "clause": "finite-kraus-channels",
+      "conclusion": "The two normalized actions are the CPTP maps used in the equation and in the distances on the two sides of the comparison.",
+      "definitions": "Kraus action is the sum of K_i X K_i adjoint. The sum of K_i adjoint K_i is the identity, giving trace preservation.",
+      "dependencies": "The frozen definitions use Mathlib finite sums, matrix multiplication, conjugate transpose and the identity matrix.",
+      "hypotheses": "Each family satisfies its own normalization. Finite-dimensional complete positivity gives a finite Kraus representation.",
+      "nonvacuity": "The trace-and-prepare channels in Theorem 2 have finite Kraus families in finite dimension. The fixed result uses ten and five indices.",
+      "quantifiers": "The target quantifies over two finite index types and all pairs of operator families on them, covering Kraus representations for each channel.",
+      "scope_and_credit": "Theorem 2 on p. 4 uses two CPTP channels. Example 2 on p. 5 also gives a finite Kraus description in the non-SP setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular context channel or a constant trace-and-prepare channel is allowed. The formula uses the forward composition.",
+      "clause": "compatible-cptp-context",
+      "conclusion": "The equality makes the left-hand states the outputs of the later evolution and the right-hand states the outputs of its context channel.",
+      "definitions": "Writing Phi for the action of K and Xi for the action of L, the required equality applies Psi after Phi and gives Xi.",
+      "dependencies": "The expression uses CaoBackflow.krausApply for each channel and the same complex-linear Psi as the outer quantifier.",
+      "hypotheses": "Both channels act on the same matrix algebra and are CPTP. The two channel actions must satisfy the composition identity.",
+      "nonvacuity": "Theorem 2 constructs a compatible pair from an SN witness. The fixed qutrit context satisfies the same all-matrix equality.",
+      "quantifiers": "Every normalized pair of families is tested, and the composition equality itself is universal in the matrix X.",
+      "scope_and_credit": "Equation (2) on p. 2 shows the time order for states. Theorem 2 on p. 4 gives equality of the maps on their operator domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singular difference still has a positive semidefinite square root. Equal arguments give distance zero.",
+      "clause": "trace-distance",
+      "conclusion": "The same real-valued trace distance appears at both stages, with the later channel Xi on the left and the initial channel Phi on the right.",
+      "definitions": "The real trace of the positive square root of (A−B) adjoint times (A−B), divided by two, is half the trace norm of A−B.",
+      "dependencies": "The frozen definition uses Mathlib CFC.sqrt, matrix trace, real part and division by two.",
+      "hypotheses": "The expression requires no invertibility of either matrix. Channel outputs in the comparison are states because the channels are CPTP.",
+      "nonvacuity": "The fixed qutrit result has distances 1/4 and 1/2 and thus compares two distinct output pairs with the same metric.",
+      "quantifiers": "CaoBackflow.traceDistance is defined for any pair of square complex matrices of the same dimension and applied to channel outputs.",
+      "scope_and_credit": "The Outlook’s information backflow is read through state distinguishability in the sense of refs. [11] and [20], as recorded in issue 18048.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed and includes coincident inputs. The target includes all finite dimensions, including dimension three.",
+      "clause": "no-backflow",
+      "conclusion": "The comparison is D after Xi at most D after Phi. A strict increase at any one admissible context and input pair disproves the universal proposition.",
+      "definitions": "Xi is the overall channel and Phi is the context channel. D gives half the trace norm of the difference of the two outputs.",
+      "dependencies": "The frozen proposition is built from the preceding Mathlib-based definitions. The separate witness cites the upstream result through a Kraus evaluation bridge.",
+      "hypotheses": "The statement requires HPTP, SN and failure of SP, normalized Kraus families, the all-matrix composition relation and two density inputs.",
+      "nonvacuity": "The fixed upstream result supplies a dimension-three instance where the distance from 1/4 after Phi reaches 1/2 after Xi.",
+      "quantifiers": "The positive proposition ranges over every dimension and admissible map, every compatible pair of CPTP channels, and every pair of input states.",
+      "scope_and_credit": "The authors’ 2023 Outlook p. 7 is the source of the first conjecture clause. TrureTuring supplies its later qutrit refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a07b36f61f1973ffb58bf458d183d208b66a9a1abac5cc8d0e4b55711d9ec93",
+  "repository": "lean4human/L4H-20261209-221423-0ED5-CFMPLSemiNonnegativeBackflow",
+  "reviewer_operation": "site-review-Rgau2XNdyJWl6clECO3KKS65VmsFt_L3fUEofyoYO0k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first clause of the p. 7 Outlook conjecture is registered in its positive universal form for the same finite-dimensional system. The eight clauses cover the finite complex HPTP domain, density states, SN and non-SP, finite Kraus channels, equality of maps, the metric, and the direction and quantifiers of the comparison. Definitions 1 and 2 and Theorem 2 identify the map conditions and context. Equation (2) fixes the channel time order. The trace-distance reading follows the paper’s distinguishability discussion and the interpretation preregistered in TrureTuring issue 18048. The qutrit refutation and the separate nonuniqueness clause have distinct source coordinates.",
+  "source_digest": "b8d48e59b62d4e6917e9b3e7a0b7898a6325ddf19967fec69cc7eec10cfcc2a9",
+  "target_id": "proposition"
+}
